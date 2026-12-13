@@ -24,6 +24,8 @@ export interface WorkflowAccess {
 }
 
 export const WORKFLOWS: readonly WorkflowDefinition[] = configuredWorkflows;
+/** Excel and PowerPoint tasks. The popup switches to Office mode for it. */
+export const OFFICE_WORKFLOW_ID = 'office';
 export const LOCAL_WORKFLOW_ENABLED = localWorkflowConfig.enabled;
 /** When true, Generalist sessions upload to Drafted on Stop like any other task,
  *  without a project. When false they stay on this device. */
@@ -34,10 +36,20 @@ export const LOCAL_WORKFLOW: AvailableWorkflow = {
   project_id: null,
   org_id: null,
 };
+/** Office is open to everyone like Generalist, with the same rate and upload rule. */
+export const OFFICE_WORKFLOW: AvailableWorkflow = {
+  ...LOCAL_WORKFLOW,
+  id: OFFICE_WORKFLOW_ID,
+  name: 'Office',
+};
 
-/** Generalist sessions may upload without a Drafted project. */
+/** Generalist and Office sessions may upload without a Drafted project. */
 export function uploadsWithoutProject(workflow: WorkflowDefinition | undefined): boolean {
-  return LOCAL_WORKFLOW_UPLOADS && workflow?.id === LOCAL_WORKFLOW.id && !workflow.local_only;
+  return (
+    LOCAL_WORKFLOW_UPLOADS &&
+    (workflow?.id === LOCAL_WORKFLOW.id || workflow?.id === OFFICE_WORKFLOW_ID) &&
+    !workflow.local_only
+  );
 }
 export const WORKFLOW_ASSIGNMENTS_COLLECTION = 'capture_workflow_assignments';
 export const WORKFLOW_SELECTION_KEY = 'selected_workflow';
@@ -117,4 +129,18 @@ export async function selectWorkflow(uid: string, workflowId: string): Promise<v
   await chrome.storage.local.set({
     [WORKFLOW_SELECTION_KEY]: { uid, workflow_id: workflowId },
   });
+}
+
+/** Accounts on this device that have opened the workflow list since Office arrived. */
+export const OFFICE_NEWS_KEY = 'office_news_seen';
+
+export async function officeNewsSeen(uid: string): Promise<boolean> {
+  const seen = (await chrome.storage.local.get(OFFICE_NEWS_KEY))[OFFICE_NEWS_KEY];
+  return Array.isArray(seen) && seen.includes(uid);
+}
+
+export async function markOfficeNewsSeen(uid: string): Promise<void> {
+  const seen = (await chrome.storage.local.get(OFFICE_NEWS_KEY))[OFFICE_NEWS_KEY];
+  const list: string[] = Array.isArray(seen) ? seen : [];
+  if (!list.includes(uid)) await chrome.storage.local.set({ [OFFICE_NEWS_KEY]: [...list, uid] });
 }
