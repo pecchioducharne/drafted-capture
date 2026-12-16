@@ -13,7 +13,7 @@ const receipt = {
 };
 
 test('paired loopback destinations are unique and stale tabs cannot receive examples', async () => {
-  let url = origin + '/';
+  let url = origin + '/runtime';
   const calls: unknown[][] = [];
   let response = { status: 200, receipt };
   Object.assign(globalThis, { chrome: {
@@ -26,8 +26,9 @@ test('paired loopback destinations are unique and stale tabs cannot receive exam
     } },
   } });
   const targets = await discoverPrivateJobs([
-    { id: 2, url }, { id: 3, url }, { id: 4, url: 'http://127.0.0.1:7777/' },
-    { id: 5, url: 'https://other.example/' },
+    { id: 2, url: origin + '/setup' }, { id: 3, url },
+    { id: 4, url: 'http://127.0.0.1:7777/runtime' },
+    { id: 5, url: 'https://other.example/runtime' }, { id: 6, url: origin + '/know' },
   ] as chrome.tabs.Tab[]);
   assert.equal(targets.length, 1);
   assert.equal(calls.length, 2);

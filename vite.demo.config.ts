@@ -14,6 +14,7 @@ const files = {
   'src/shared/ownIdentityAccess': 'src/demo/ownIdentityAccess.ts',
   'src/shared/qualityAccess': 'src/demo/qualityAccess.ts',
   'src/popup/Onboarding': 'src/demo/Onboarding.tsx',
+  'src/popup/DataConsent': 'src/demo/DataConsent.tsx',
   'src/options/Options': 'src/demo/Options.tsx',
   'src/shared/utils/siteAccess': 'src/demo/siteAccess.ts',
 };
