@@ -41,10 +41,8 @@
   },
   "overrides": {
     "firebase": {
-      "undici": "6.29.1",
-      "@firebase/firestore": {
-        "@grpc/grpc-js": "1.13.6"
-      }
-    }
+      "undici": "6.29.1"
+    },
+    "@grpc/grpc-js@~1.9.0": "1.13.6"
   }
 }
