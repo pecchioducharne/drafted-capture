@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Brand from '../shared/Brand';
+import { SIDEKICK_CONSENT_VERSION } from '../shared/dataConsent';
 import { useSettings } from '../shared/hooks';
 
 export default function Onboarding() {
@@ -26,6 +27,7 @@ export default function Onboarding() {
             onboarding_complete: true,
             consent_accepted: true,
             consent_accepted_at: new Date().toISOString(),
+            sidekick_consent_version: SIDEKICK_CONSENT_VERSION,
           })
         }
       >

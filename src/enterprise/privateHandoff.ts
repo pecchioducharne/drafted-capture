@@ -17,7 +17,7 @@ function privateOrigin(value?: string): string | undefined {
     const url = new URL(value ?? '');
     if (url.protocol === 'http:' && url.port === '8788'
       && ['127.0.0.1', 'localhost'].includes(url.hostname)
-      && !url.username && !url.password && ['/', '/setup'].includes(url.pathname)) {
+      && !url.username && !url.password && ['/', '/setup', '/runtime'].includes(url.pathname)) {
       return url.origin;
     }
   } catch {
